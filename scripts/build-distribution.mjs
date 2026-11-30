@@ -59,7 +59,7 @@ function validateDistribution() {
     'dist/newhop.js',
     'dist/newhop.global.js',
     'dist/corto.em.js',
-    'docs/index.html',
+    'docs/authoring/index.html',
     'examples/minimal.html'
   ];
 

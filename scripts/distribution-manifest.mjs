@@ -7,6 +7,6 @@ export const distributionManifest = {
   directories: [
     { source: 'dist', destination: 'dist' },
     { source: 'examples', destination: 'examples' },
-    { source: 'docs/authoring', destination: 'docs', exclude: ['README.md', 'AGENTS.md', 'distribution-index.html'] }
+    { source: 'docs/authoring', destination: 'docs/authoring', exclude: ['README.md', 'AGENTS.md', 'distribution-index.html'] }
   ]
 };

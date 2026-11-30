@@ -255,9 +255,9 @@ export class MeasurementManager {
       worldUnitsPerPixel = 0;
     }
     markerPosition.addScaledVector(towardCamera, worldUnitsPerPixel * this.markerDepthOffset);
-    this.toVisualLocal(markerPosition);
+    const localMarkerPosition = this.toVisualLocal(markerPosition);
     const marker = new THREE.Points(
-      new THREE.BufferGeometry().setFromPoints([markerPosition]),
+      new THREE.BufferGeometry().setFromPoints([localMarkerPosition]),
       new THREE.PointsMaterial({
         color: this.markerColor,
         size: this.markerSize,
@@ -275,6 +275,7 @@ export class MeasurementManager {
   }
 
   private toVisualLocal(point: THREE.Vector3): THREE.Vector3 {
+    this.visualGroup.updateWorldMatrix(true, false);
     return this.visualGroup.worldToLocal(point.clone());
   }
 

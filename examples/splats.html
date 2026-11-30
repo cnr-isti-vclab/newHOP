@@ -30,19 +30,19 @@
   <div id="viewer">
     <section class="panel">
       <h1>Gaussian splat</h1>
-      <p>A PLY splat declared as an object with shared scene transforms and navigation.</p>
+      <p>Displaying a Gaussian splat along with other 3D objects in the scene.</p>
       <div id="status">Loading splat...</div>
     </section>
   </div>
 
   <script src="../dist/newhop.global.js"></script>
   <script type="module">
-    const { Presenter, Toolbar } = newHOP;
+    const { Presenter, Toolbar, THREE } = newHOP;
 
     const presenter = new Presenter({ mount: 'viewer', antialias: false });
     new Toolbar(presenter, {
       position: 'bottom-center',
-      buttons: ['home', 'fit', 'zoomIn', 'zoomOut', 'fullscreen']
+      buttons: ['home', 'zoomIn', 'zoomOut', 'measure', 'pickpoint', 'fullscreen']
     });
 
     await presenter.setScene({
@@ -53,34 +53,37 @@
       navigation: {
         type: 'turntable',
         upAxis: 'y',
-        homeView: { target: [0, 0, 0], azimuth: 35, elevation: 18, distance: 4 }
+        homeView: { target: [0, 0, 0], azimuth: 25, elevation: 18, distance: 3.5 }
       },
       helpers: {
-        origin: { type: 'axes', size: 30, color: 0xa5b4fc },
-        floor: { type: 'grid', size: 50, spacing: 1.0, color: 0x7dd3fc, opacity: 0.7 },
-        extent: { type: 'sceneextent'}
+        origin: { type: 'axes', size: 2, color: 0xa5b4fc },
       },      
       objects: {
-        well: {
+        base: {
+          geometry: new THREE.BoxGeometry(2.7, 0.03, 1.5),
+          material: new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.8 }),
+          position: [0, -0.52, 0]
+        },
+        capital: {
           type: 'splat',
-          file: 'large_assets/well_splat.ply',
-          rotation: [0, 0, 180],
-          scale: 1
+          file: 'models/capital_splat.spz',
+          rotation: [0, 0, 180],      // warning: most splats require 180-degree rotation around Z-axis
+          scale: 1,                   // splat is in meters
         },
         laurana: {
           file: 'models/laurana.ply',
-          position: [1.7, 0.4, 0.5],
+          position: [1, -0.27, 0],
           rotation: [0, -35, 0],
-          scale: 0.002,
+          scale: 0.001,               // Adjusted scale to match scene units (meters)
           color: 0x99f388,
           visible: true,          
           tags: ['main']
         },
         gargoyle: {
           file: 'models/gargo.nxz',
-          position: [-1.5, -0.05, 0.5],
-          rotation: [0, 0, 0],
-          scale: 0.006,
+          position: [-1, -0.5, 0],
+          rotation: [0, 35, 0],
+          scale: 0.001 * 5,               // Adjusted scale to match scene units (meters), then made it 5 times larger, for scene visibility
           color: 0x99f388,
           visible: true,          
           tags: ['main']
