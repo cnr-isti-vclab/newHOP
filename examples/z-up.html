@@ -13,13 +13,13 @@
       left: 16px;
       top: 16px;
       z-index: 20;
-      max-width: 320px;
-      padding: 12px 14px;
+      max-width: 240px;
+      padding: 10px 11px;
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 8px;
       background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(4px);
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.5;
     }
     .hud strong { display: block; margin-bottom: 4px; }
@@ -28,39 +28,21 @@
     .light-controls input { accent-color: #93c5fd; }
     .flashlight-controls { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.3); }
     .flashlight-toggle { display: flex; align-items: center; gap: 7px; }
-    .hud-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .hud-actions button {
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      border-radius: 5px;
-      padding: 5px 8px;
-      background: rgba(30, 41, 59, 0.9);
-      color: inherit;
-      cursor: pointer;
-      font: inherit;
-    }
-    .hud-actions button:hover { border-color: #93c5fd; }
-    .status { color: #93c5fd; }
   </style>
 </head>
 <body>
   <div id="viewer">
     <div class="hud">
       <strong>Z-up navigation</strong>
-      <div>cloaca.nxz + sempronia.nxz</div>
-      <div>Authored XYZ is preserved; picking reports transformed world coordinates.</div>
+      <div>3D model comes from survay: vertical axis is Z, and uses meters as units.</div>
       <div class="light-controls">
-        <label><input type="checkbox" data-light="fill"> Hemisphere fill</label>
-        <label><input type="checkbox" data-light="key"> Directional key</label>
+        <label><input type="checkbox" data-light="fill" checked> Hemisphere fill</label>
+        <label><input type="checkbox" data-light="key" checked> Directional key</label>
       </div>
       <div class="flashlight-controls">
         <label class="flashlight-toggle"><input id="flashlight-toggle" type="checkbox"> Flashlight</label>
         <label class="flashlight-toggle"><input id="flashlight-mode-toggle" type="checkbox"> Aim flashlight with drag</label>
-        <div class="hud-actions">
-          <button id="flashlight-warm" type="button">Warm flashlight</button>
-          <button id="flashlight-cold" type="button">Cold flashlight</button>
-        </div>
       </div>
-      <div class="status" id="status">Loading models; scene lights are disabled for flashlight testing...</div>
     </div>
   </div>
 
@@ -69,7 +51,10 @@
     const { Presenter, Toolbar } = newHOP;
 
     const presenter = new Presenter({ mount: 'viewer' });
-    new Toolbar(presenter, { position: 'bottom-center' });
+    new Toolbar(presenter, {
+      position: 'bottom-center',
+      buttons: ['home', 'zoomIn', 'zoomOut', 'measure', 'pickpoint', 'fullscreen']
+    });
 
     document.querySelectorAll('[data-light]').forEach((input) => {
       input.addEventListener('change', (event) => {
@@ -77,32 +62,17 @@
         const id = checkbox.dataset.light;
         if (!id) return;
         presenter.lighting.setSceneLightEnabled(id, checkbox.checked);
-        document.getElementById('status').textContent = `${id}: ${checkbox.checked ? 'on' : 'off'}`;
       });
+    });
+
+    document.getElementById('flashlight-toggle').addEventListener('change', (event) => {
+      const checkbox = event.currentTarget;
+      presenter.lighting.setFlashlight({ enabled: checkbox.checked, color: 0xffffff });
     });
 
     document.getElementById('flashlight-mode-toggle').addEventListener('change', (event) => {
       const checkbox = event.currentTarget;
       presenter.setFlashlightMode(checkbox.checked);
-      document.getElementById('status').textContent = checkbox.checked
-        ? 'Flashlight aim mode: drag to orient'
-        : 'Flashlight aim mode: off';
-    });
-
-    document.getElementById('flashlight-warm').addEventListener('click', () => {
-      presenter.lighting.setFlashlight({ enabled: true, color: 0xffb36b, intensity: 1.6 });
-      document.getElementById('flashlight-toggle').checked = true;
-      document.getElementById('status').textContent = 'Flashlight: warm';
-    });
-
-    document.getElementById('flashlight-cold').addEventListener('click', () => {
-      presenter.lighting.setFlashlight({ enabled: true, color: 0xb9dcff, intensity: 1.6 });
-      document.getElementById('flashlight-toggle').checked = true;
-      document.getElementById('status').textContent = 'Flashlight: cold';
-    });
-
-    presenter.onSceneReady(() => {
-      document.getElementById('status').textContent = 'Scene ready: Z is vertical';
     });
 
     presenter.setScene({
@@ -122,29 +92,29 @@
             type: 'hemisphere',
             enabled: true,
             color: 0x9db7d9,
-            groundColor: 0x3f4652,
+            groundColor: 0x4f4652,
             intensity: 1.8,
-            position: [0, 0, 1]
+            position: [0, 0, 1],   // Z-up direction explicitly set for the hemisphere light
           },
           key: {
             type: 'directional',
             enabled: true,
-            color: 0xfff1d6,
-            intensity: 2.4,
-            position: [250, -350, 500],
-            target: [0, 0, 80],
-            castShadow: true
+            color: 0xeeeedd,
+            intensity: 2.0,
+            position: [-4, -2, 2],  // light direction explicitly set, taking in account object orientation
+            target: [0, 0, 0],
           }
         },
         flashlight: {
           enabled: false,
-          azimuth: 0,
-          elevation: 0
+          color: 0xffffff,
+          azimuth: 0,           // flashlight orients automatically based on turntable up orientation
+          elevation: 0          // azimuth and elevation are always relative to the view direction
         }
       },
       navigation: {
         type: 'turntable',
-        upAxis: 'z',
+        upAxis: 'z',            // Z-up explicitly set for the turntable navigation
         limits: {
           azimuth: 'free',
           elevation: [-80, 80],
@@ -156,28 +126,19 @@
           }
         },
         homeView: {
-          azimuth: 45,
-          elevation: 45,
+          azimuth: -60,
+          elevation: 13,
+          distance: 60
         }
       },
       helpers: {
         origin: { type: 'axes', size: 15, color: 0xfbbf24 },
-        ground: { type: 'grid', size: 50, spacing: 5, color: 0x60a5fa, opacity: 0.65 },
-        extent: { type: 'sceneextent', color: 0xf472b6, opacity: 0.8 }
       },
       objects: {
-        cloaca: {
-          file: 'large_assets/cloaca.nxz',
-          scale: 1,
+        badia: {
+          file: 'models/badia.nxz',
           color: 0xf8fafc,
-          tags: ['survey']
-        },
-        sempronia: {
-          file: 'large_assets/sempronia.nxz',
-          scale: 1,
-          color: 0xfbbf24,
-          alpha: 0.85,
-          tags: ['survey']
+          tags: ['architectural']
         }
       }
     });
