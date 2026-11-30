@@ -184,8 +184,10 @@ export class MeasurementManager {
       const end = this.points[1];
       const distance = start.point.distanceTo(end.point);
       const midpoint = start.point.clone().add(end.point).multiplyScalar(0.5);
+      const startPosition = this.toVisualLocal(start.point);
+      const endPosition = this.toVisualLocal(end.point);
       const line = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([start.point, end.point]),
+        new THREE.BufferGeometry().setFromPoints([startPosition, endPosition]),
         new THREE.LineBasicMaterial({
           color: this.lineColor,
           opacity: this.lineOpacity,
@@ -253,6 +255,7 @@ export class MeasurementManager {
       worldUnitsPerPixel = 0;
     }
     markerPosition.addScaledVector(towardCamera, worldUnitsPerPixel * this.markerDepthOffset);
+    this.toVisualLocal(markerPosition);
     const marker = new THREE.Points(
       new THREE.BufferGeometry().setFromPoints([markerPosition]),
       new THREE.PointsMaterial({
@@ -269,6 +272,10 @@ export class MeasurementManager {
     marker.renderOrder = MEASUREMENT_MARKER_RENDER_ORDER;
     marker.visible = this.enabled && this.markerVisible;
     this.visualGroup.add(marker);
+  }
+
+  private toVisualLocal(point: THREE.Vector3): THREE.Vector3 {
+    return this.visualGroup.worldToLocal(point.clone());
   }
 
   private isVisualObject(object: THREE.Object3D): boolean {
