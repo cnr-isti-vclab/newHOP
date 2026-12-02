@@ -72,7 +72,7 @@ Useful URLs while the dev server is running:
 - `http://127.0.0.1:5173/docs/authoring/index.html`
 
 The advanced example is the main integration surface for multiple models, transforms, tools, clipping, picking, measurement, and navigation.
-The splat example uses `examples/large_assets/well_splat.ply`, which is intentionally a large development asset and should be replaced with a smaller sample or kept out of a lightweight source distribution.
+The splat example uses the compact `examples/models/capital_splat.spz` asset. SPZ files must currently be exported as V3 for compatibility with the installed Spark dependency; SuperSplat V4 exports are not supported by this example.
 
 ## Directory Rules
 

@@ -107,13 +107,13 @@ presenter.removeObject('newMarker');</code></pre>
   }
 }</code></pre>
 
-    <h4>Gaussian-splat PLY</h4>
-    <p>Gaussian-splat PLY files use a different PLY property schema from ordinary point-cloud or mesh PLY files. Set <code>type: 'splat'</code> to select the Gaussian-splat loader; omitting <code>type</code> treats the file as a regular mesh model.</p>
-    <p>Splats use the same object transforms, visibility, tags, scene fitting, and runtime lifecycle as models. Mesh-only properties such as <code>material</code>, <code>transparent</code>, <code>uniform</code>, and <code>shadeless</code> do not apply. PLY files do not define a universal up axis, so an exported splat may need an authoring rotation or scale to match the rest of a scene.</p>
+    <h4>Gaussian splats</h4>
+    <p>Gaussian splats can use PLY or SPZ files. Set <code>type: 'splat'</code> to select the Spark Gaussian-splat loader; omitting <code>type</code> treats a PLY file as a regular mesh model. With the current Spark dependency, SPZ assets must be exported as SPZ V3. SuperSplat V4 files are not currently compatible and fail with an invalid gzip-header error.</p>
+    <p>Splats use the same object transforms, visibility, tags, scene fitting, and runtime lifecycle as models. Mesh-only properties such as <code>material</code>, <code>transparent</code>, <code>uniform</code>, and <code>shadeless</code> do not apply. PLY and SPZ files may use different coordinate conventions, so an exported splat may need an authoring rotation or scale to match the rest of a scene.</p>
     <pre><code>objects: {
-  well: {
+  capital: {
     type: 'splat',
-    file: 'large_assets/well_splat.ply',
+    file: 'models/capital_splat.spz',
     rotation: [0, 0, 180],
     scale: 1
   }
