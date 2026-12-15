@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>newHOP viewer</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1120; --panel: #111827; --text: #e5e7eb; --muted: #aab4c3; --accent: #7dd3fc; --line: rgba(148, 163, 184, 0.24); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(145deg, #0b1120, #172033); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    main { width: min(980px, calc(100vw - 32px)); margin: 0 auto; padding: 44px 0 72px; }
+    nav { margin-bottom: 28px; } a { color: var(--accent); }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); } h2 { margin: 42px 0 12px; font-size: 1.55rem; }
+    .lede { color: var(--muted); } pre { overflow-x: auto; margin: 14px 0 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #080d18; color: #dbeafe; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; } table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; background: rgba(17, 24, 39, 0.66); }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; } th { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Home</a></nav>
+    <h1>Viewer</h1>
+    <p class="lede">A viewer is a <code>Presenter</code> mounted in an HTML element. The Presenter owns the renderer, camera, scene content, and runtime API. A page can contain several independent viewers.</p>
+
+    <h2>Creating a viewer</h2>
+    <p>Load the library, give the container an explicit size, and create a <code>Presenter</code>. The container is an element or an element ID.</p>
+    <pre><code>&lt;style&gt;
+  html, body { width: 100%; height: 100%; margin: 0; }
+  #viewer { width: 100%; height: 100%; }
+&lt;/style&gt;
+&lt;div id="viewer"&gt;&lt;/div&gt;
+&lt;script src="dist/newhop.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const presenter = new newHOP.Presenter({ mount: 'viewer' });
+
+  presenter.setScene({
+    objects: {
+      model: { file: 'models/model.glb' }
+    }
+  });
+&lt;/script&gt;</code></pre>
+    <p>The canvas is sized to its container when the viewer is created and whenever the browser window is resized. See <a href="../../examples/minimal.html">the minimal example</a> for a complete page.</p>
+
+    <h2>Options</h2>
+    <p>Renderer options belong to the Presenter, not to the scene description, and are fixed when the viewer is created.</p>
+    <table>
+      <thead><tr><th>Option</th><th>Meaning</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>mount</code></td><td>Container element or element ID.</td><td>Required</td></tr>
+        <tr><td><code>antialias</code></td><td>Enables antialiasing. Disabling it reduces GPU load; the Gaussian-splat example does so.</td><td><code>true</code></td></tr>
+        <tr><td><code>alpha</code></td><td>Creates a canvas with an alpha channel so the page behind the viewer can show through where the scene background is not drawn.</td><td><code>false</code></td></tr>
+        <tr><td><code>shadows</code></td><td>Enables shadow-map rendering. Meshes cast and receive shadows; individual lights opt in with <code>castShadow: true</code> (see <a href="illumination.html">Lighting</a>).</td><td><code>true</code></td></tr>
+      </tbody>
+    </table>
+    <pre><code>const presenter = new newHOP.Presenter({
+  mount: 'viewer',
+  antialias: true,
+  shadows: false
+});</code></pre>
+
+    <h2>Loading a scene</h2>
+    <p><code>presenter.setScene(description)</code> replaces the current content with the scene described by the <a href="world.html">world</a>, <a href="navigation.html">navigation</a>, <a href="illumination.html">lighting</a>, <a href="helpers.html">helpers</a>, <a href="objects.html">objects</a>, and <a href="spots.html">spots</a> blocks. It returns a promise that resolves after the content has loaded and the initial view has been fitted.</p>
+    <pre><code>await presenter.setScene({ /* blocks */ });</code></pre>
+    <p>Use <code>onSceneReady()</code> to run code once every object has finished loading. The returned function removes the listener.</p>
+    <pre><code>const unsubscribe = presenter.onSceneReady(() =&gt; {
+  console.log('Scene ready');
+});
+
+unsubscribe();</code></pre>
+    <p>Models load asynchronously and appear as they arrive, so a viewer is usable before the scene is complete.</p>
+
+    <h2>Several viewers</h2>
+    <p>Create one <code>Presenter</code> per container. Each viewer has its own scene, navigation, and interaction state. A <code>Toolbar</code> is created per viewer. See <a href="../../examples/multi-viewer.html">the multi-viewer example</a>.</p>
+
+    <h2>Removing a viewer</h2>
+    <p>Call <code>dispose()</code> when a viewer is no longer needed. It stops rendering, releases scene and renderer resources, removes event listeners, and removes the canvas from the page. Dispose any <code>Toolbar</code> created for the viewer first.</p>
+    <pre><code>toolbar.dispose();
+presenter.dispose();</code></pre>
+
+    <h2>Library version</h2>
+    <p>The library exports its version as <code>newHOP.VERSION</code>. The same version is stored in the distribution's <code>version.json</code>.</p>
+  </main>
+</body>
+</html>

@@ -29,30 +29,38 @@ Run these from `newHOP/`:
 ```text
 npm run typecheck
 npm run build
-npm run build:distribution
 ```
 
 The build performs TypeScript checking and creates ESM and global bundles in
-`dist/`. `build:distribution` runs the build and creates the generated,
-ignored authoring package in `distribution/`.
+`dist/`. Examples load these bundles, so rebuild after library changes.
+
+`npm run build:distribution` runs the build and then creates the generated,
+ignored authoring package in `authoring-package/`. Run it only when debugging the
+distribution procedure or generating a package, not after every change.
+
+The distribution build automatically regenerates
+`docs/development/third-party-notices.md`. Review and commit any changes to
+that file. To regenerate it without building a distribution, run
+`npm run notices`.
 
 ## Updating the Version
 
-The version logged by each `Presenter` comes from the `version` field in `package.json`. Use a valid npm/SemVer version with three numeric components, such as `2026.0.2`. To update the version and keep `package-lock.json` in sync, run:
+The version logged by each `Presenter` comes from the `version` field in `package.json`. Releases use calendar versioning, `YYYY.M.D`, as defined in [Decision 0024](decisions/0024-calendar-versioning.md). Between releases the development version uses month `0` (for example `2026.0.1`); the release validator rejects it. To update the version and keep `package-lock.json` in sync, run:
 
 ```text
-npm version 2026.0.2 --no-git-tag-version
+npm version YYYY.M.D --no-git-tag-version
 npm run build
 ```
 
-Replace `2026.0.2` with the intended version. The first command updates the package and lockfile without creating a Git tag; the build injects the new value into the generated bundles. Create a Git tag or GitHub Release separately if needed.
+Replace `YYYY.M.D` with the release date, for example `2026.12.25`. The first command updates the package and lockfile without creating a Git tag; the build injects the new value into the generated bundles. The release workflow creates the tag and GitHub Release; see the [release checklist](release.md).
 
 When the workspace root is `newHOP`, use the configured tasks:
 
 - `newHOP: Typecheck`
 - `newHOP: Build`
 - `newHOP: Build distribution`
-- `newHOP: Start dev server`
+- `newHOP: Start dev server (local)`
+- `newHOP: Start dev server (LAN)`
 
 The dev task runs Vite from the workspace root at `http://127.0.0.1:5173/`. If port 5173 is already occupied, Vite may choose the next available port; use the URL reported in the task output.
 

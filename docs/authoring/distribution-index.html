@@ -3,23 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>newHOP authoring distribution</title>
+  <title>newHOP authoring package</title>
+  <style>
+    :root { color-scheme: dark; --text: #e5e7eb; --muted: #9ca3af; --accent: #7dd3fc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(145deg, #0b1120, #172033); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    main { width: min(960px, calc(100vw - 32px)); margin: 0 auto; padding: 56px 0 72px; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); }
+    h2 { margin: 40px 0 12px; font-size: 1.4rem; }
+    p { color: var(--muted); max-width: 720px; }
+    a { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card { display: block; padding: 16px 18px; border: 1px solid rgba(125, 211, 252, 0.28); border-radius: 10px; background: rgba(17, 24, 39, 0.88); color: var(--text); text-decoration: none; }
+    .card:hover { border-color: var(--accent); }
+    .card strong { display: block; margin-bottom: 4px; }
+    .card span { color: var(--muted); font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <main>
-    <h1>newHOP authoring distribution</h1>
+    <h1>newHOP</h1>
     <p>
-      Placeholder: this page will be the entry point for the generated
-      author-facing distribution.
+      Interactive 3D heritage presentations in the browser. This package contains
+      the built library, working examples, and the authoring documentation. Serve
+      it over HTTP to run the examples; see the <a href="README.md">README</a>.
     </p>
-    <nav>
-      <ul>
-        <li><a href="README.md">README</a></li>
-        <li><a href="docs/authoring/index.html">Authoring documentation</a></li>
-        <li><a href="examples/minimal.html">Minimal example</a></li>
-        <li><a href="examples/basic.html">Basic example</a></li>
-      </ul>
-    </nav>
+
+    <h2>Examples</h2>
+    <div class="grid">
+      <a class="card" href="examples/minimal.html"><strong>Minimal</strong><span>The smallest page that shows a model.</span></a>
+      <a class="card" href="examples/basic.html"><strong>Basic</strong><span>Baseline scene, toolbar, and basic interactions.</span></a>
+      <a class="card" href="examples/advanced.html"><strong>Advanced</strong><span>Multiple models, transforms, tools, clipping, picking, and measurement.</span></a>
+      <a class="card" href="examples/animation.html"><strong>Animation</strong><span>GLB shape-key clip playback, looping, and time scrubbing.</span></a>
+      <a class="card" href="examples/transforms.html"><strong>Transforms</strong><span>Runtime get/set transforms and matrix mode.</span></a>
+      <a class="card" href="examples/z-up.html"><strong>Z-up scene</strong><span>Architectural model with Z-axis navigation, flashlight, picking, and measurement.</span></a>
+      <a class="card" href="examples/lighting.html"><strong>Lighting</strong><span>Scene lights and a runtime camera flashlight.</span></a>
+      <a class="card" href="examples/turntable.html"><strong>Turntable</strong><span>Runtime viewpoint animation, limits, and navigation locking.</span></a>
+      <a class="card" href="examples/navigation.html"><strong>Navigation modes</strong><span>Switchable turntable and full-sphere navigation.</span></a>
+      <a class="card" href="examples/spots.html"><strong>Spots</strong><span>Spot visibility, hover highlighting, and click events.</span></a>
+      <a class="card" href="examples/multi-viewer.html"><strong>Multi-viewer</strong><span>Two independent viewers in one page.</span></a>
+      <a class="card" href="examples/splats.html"><strong>Gaussian splat</strong><span>A compact splat shown with other models.</span></a>
+    </div>
+
+    <h2>Documentation</h2>
+    <div class="grid">
+      <a class="card" href="docs/index.html"><strong>Authoring documentation</strong><span>Reference for the scene blocks and the runtime API.</span></a>
+      <a class="card" href="README.md"><strong>README</strong><span>Package contents, serving, first page, and deployment.</span></a>
+    </div>
   </main>
 </body>
 </html>

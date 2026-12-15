@@ -18,7 +18,7 @@
 </head>
 <body>
   <main>
-    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Examples</a></nav>
+    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Home</a></nav>
     <h1>Spots</h1>
     <p class="lede">The <code>spots</code> block defines named three-dimensional hotspots with a small, purpose-built configuration. They are separate from <code>objects</code> so interface annotations and pickable scene content remain distinct. Spot identifiers are unique within the <code>spots</code> block; an object may use the same identifier because objects have their own namespace.</p>
 
@@ -86,8 +86,8 @@
         <tr><td><code>doubleSided</code></td><td>Controls whether both primitive faces render.</td><td>Boolean</td><td><code>true</code></td></tr>
         <tr><td><code>visible</code></td><td>Initial visibility.</td><td>Boolean</td><td><code>true</code></td></tr>
         <tr><td><code>tags</code></td><td>Named grouping labels for batch visibility operations.</td><td>String array</td><td>None</td></tr>
-        <tr><td><code>clippable</code></td><td>Reserved clipping participation flag.</td><td>Boolean</td><td>None</td></tr>
-        <tr><td><code>measurable</code></td><td>Reserved measurement participation flag.</td><td>Boolean</td><td>None</td></tr>
+        <tr>        <td><code>clippable</code></td><td>Whether section planes clip the spot.</td><td>Boolean</td><td><code>true</code></td></tr>
+                <tr><td><code>measurable</code></td><td>Whether distance measurement can snap to the spot.</td><td>Boolean</td><td><code>true</code></td></tr>
       </tbody>
     </table>
 
@@ -119,7 +119,7 @@ presenter.removeSpot('hotspotA');</code></pre>
     <p>Spot transforms use the same <code>position</code>, <code>rotation</code>, <code>scale</code>, and <code>matrix</code> declarations as objects. Use <code>presenter.getSpotTransform(id)</code> and <code>presenter.setSpotTransform(id, update)</code> to address the spot namespace explicitly, including when an object has the same identifier.</p>
 
     <h2>Spot clicks</h2>
-    <p>Assign <code>onSpotClicked</code> for the simple 3DHOP-compatible form. The callback receives the clicked spot identifier first. Spot clicks are generated on primary-button release and are suppressed when the pointer movement is a navigation drag. See the <a href="interaction.html">Interaction</a> page for the ownership boundary between spot clicks and generic object picking.</p>
+    <p>Assign <code>onSpotClicked</code> for the simple callback form. The callback receives the clicked spot identifier first. Spot clicks are generated on primary-button release and are suppressed when the pointer movement is a navigation drag. See the <a href="interaction.html">Interaction</a> page for the ownership boundary between spot clicks and generic object picking.</p>
     <pre><code>presenter.onSpotClicked = (id) =&gt; {
   console.log('Clicked spot:', id);
 };</code></pre>

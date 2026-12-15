@@ -1,6 +1,6 @@
 # ADR 0001: Turntable Is the Initial Supported Navigation Mode
 
-- Status: superseded by ADR 0005
+- Status: superseded by ADR 0025
 - Date: 2026-09-17
 
 ## Context
@@ -25,4 +25,4 @@ Turntable viewpoints use:
 ## Consequences
 
 - The initial API was intentionally turntable-focused.
-- Sphere navigation is now documented separately in ADR 0005 and the navigation reference.
+- Sphere navigation is now documented separately in ADR 0025 and the navigation reference.

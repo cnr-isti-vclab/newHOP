@@ -36,7 +36,7 @@ Entities use named behavior profiles to group participation in scene bounds, cli
 
 ## Defaults and Runtime State
 
-As a preferred convention, configurable features should place readable defaults structures near the beginning of the owning module. An exported defaults structure mirrors the author-facing option declaration shape and contains only parameters authors can set at declaration time or runtime; fixed implementation constants preferably belong in a separate private structure or grouped private constants. Defaults are the reference point for initialization and, where possible, runtime update normalization; fallback values should not be duplicated as unrelated literals across constructors and setters. This convention is advisory rather than blocking when another structure is clearer or more practical. The author-configurable pickpoint and distance defaults are available as the exported `PICKING_DEFAULTS` and `MEASUREMENT_DEFAULTS` structures; navigation and its visualizer use `TRACKBALL_DEFAULTS` and `TRACKBALL_GIZMO_DEFAULTS`.
+As a preferred convention, configurable features should place readable defaults structures near the beginning of the owning module. An exported defaults structure mirrors the author-facing option declaration shape and contains only parameters authors can set at declaration time or runtime; fixed implementation constants preferably belong in a separate private structure or grouped private constants. Defaults are the reference point for initialization and, where possible, runtime update normalization; fallback values should not be duplicated as unrelated literals across constructors and setters. This convention is advisory rather than blocking when another structure is clearer or more practical. The author-configurable pickpoint and distance defaults are available as the exported `PICKING_DEFAULTS` and `MEASUREMENT_DEFAULTS` structures; navigation and its visualizer do not yet have a centralized defaults structure; their fallback values are still literals in `Trackball` and `TrackballGizmo` (see the roadmap).
 
 The renderer enables antialiasing and shadow maps by default. Pass `shadows: false` to the `Presenter` constructor to disable shadow rendering for lightweight scenes. Runtime meshes cast and receive shadows automatically; individual scene lights opt into shadow casting with `castShadow: true`. The Presenter owns spot click semantics: it resolves hotspot entities through the shared picking raycaster and dispatches only completed primary-button clicks, keeping navigation drags from activating spots. Applications can use the compatibility `onSpotClicked` callback or the `spotclick` subscription event. The public interaction responsibilities and pointer ownership are summarized in [`docs/authoring/interaction.html`](../authoring/interaction.html); generic object picking is being separated from the scene-wide raycast used by spot clicks and double-click recentering.
 
@@ -158,12 +158,18 @@ The library builds as:
 Examples remain plain HTML/JavaScript and load the generated global bundle from `dist/newhop.global.js`. This keeps the examples aligned with the local build that is validated and later packaged for authors.
 
 The repository is also the source for a separate authoring distribution. The
-future distribution builder will collect the built files from `dist/`, curated
+distribution builder collects the built files from `dist/`, curated
 examples and redistributable assets from `examples/`, and author-facing
-material from `docs/authoring/`. Developer documentation, root project files,
-and ignored `workbench/` content remain outside that package. See
+material from `docs/authoring/` into the package's `docs/` directory. Links
+from those pages to the package root are rebased during assembly. Developer
+documentation, root project files, and ignored `workbench/` content remain
+outside that package. See
 [Decision 0023](decisions/0023-authoring-distribution-boundary.md).
 
-The current builder is invoked with `npm run build:distribution`. It
-recreates the ignored `distribution/` directory, writes `version.json`, and
-checks required files and local HTML links.
+The builder is invoked with `npm run build:distribution`. It
+recreates the ignored `authoring-package/` directory, writes `version.json`, and
+checks required files and local HTML links. It also regenerates
+`docs/development/third-party-notices.md` from the installed dependencies and
+copies it into the package. The manually triggered release
+workflow uses it to produce the authoring package; see the
+[release checklist](release.md).

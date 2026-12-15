@@ -19,7 +19,7 @@
 </head>
 <body>
   <main>
-    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Examples</a> · <a href="../../examples/lighting.html">Lighting example</a></nav>
+    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Home</a> · <a href="../../examples/lighting.html">Lighting example</a></nav>
     <h1>Lighting</h1>
     <p class="lede">The <code>lighting</code> block creates lights for the scene and an optional camera-mounted flashlight. The <code>lights</code> subblock defines all the lights that will be present in the scene. Each light is identified by its unique key, which serves as the runtime identifier for that light, and a set of parameters (different for each light type). The <code>flashlight</code> subblock defines the optional camera-mounted flashlight.</p> 
     <p>Lights on/off status can also be defined at the declaration stage.</p>
@@ -73,10 +73,10 @@ lighting: {
 
     <h2>Lights management at runtime</h2>
 
-    <p>At runtime, <code>presenter.getSceneLightsIDs()</code> returns a list of all lights of the scene. Flashlight is not in this list, as is managed separately.</p>
+    <p>At runtime, <code>presenter.getSceneLightIds()</code> returns the identifiers of all scene lights. The flashlight is not in this list because it is managed separately.</p>
     <pre><code>
-const sceneLights = presenter.lighting.getSceneLights();
-console.log(sceneLights);
+const lightIds = presenter.getSceneLightIds();
+console.log(lightIds);
     </code></pre>
 
     <p>At runtime, existing lights can be removed from the scene or new lights can be added.</p>
@@ -194,7 +194,7 @@ lights: {
     <h3><code>point</code></h3>
     <p>Emits light from a point in all directions. Its falloff is controlled by distance and decay, so large scenes may require appropriately scaled intensity and range.</p>
     <pre><code>
-  lights: {
+lights: {
   lamp: {
     type: 'point',
     enabled: true,

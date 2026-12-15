@@ -7,6 +7,7 @@
 - Update `docs/development/roadmap.md` when priorities, completed work, or open questions change.
 - Record durable architectural decisions in a new numbered file under `docs/development/decisions/` rather than leaving them only in chat or code comments.
 - Keep documentation changes in the same change as the implementation they describe.
+- `examples/` and `docs/authoring/` are published in the authoring package. Keep them free of developer-only material, and see `docs/development/release.md` for the release process. Run `npm run build:distribution` only to debug the distribution procedure or generate a package.
 
 ## Pre-1.0 Policy
 

@@ -1,12 +1,86 @@
 # newHOP authoring package
 
-> Placeholder: complete this document before the first author-facing distribution.
+newHOP is a Three.js framework for interactive 3D heritage presentations. This
+package contains everything needed to build a visualization webpage: the built
+library, working examples, and the authoring documentation. No installation,
+Node.js, or internet connection is required.
 
-This document will become the README included with the newHOP authoring
-distribution. It should explain how an author loads the built library, starts a
-viewer, uses the examples, serves a local page, and locates the required Nexus
-worker and other runtime assets.
+## Contents
 
-The authoring distribution is separate from the developer repository. For
-development workflows, architecture, contribution instructions, and project
-history, see the developer documentation in `docs/development/`.
+```text
+index.html               start page: examples and documentation
+dist/                    built library
+examples/                working example pages and their model assets
+docs/                    authoring reference
+version.json             package version
+LICENSE                  newHOP license (MIT)
+THIRD-PARTY-NOTICES.md   licenses of the software included in the library
+```
+
+Except for `examples/media/env.jpg`, the included example assets were created
+by the Visual Computing Laboratory, ISTI-CNR, and are available under the MIT
+license in `LICENSE`. `env.jpg` comes from the
+[High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/),
+courtesy of Prof. Paul Debevec.
+
+## Quick start
+
+Models are loaded with network requests, so serve the package over HTTP instead
+of opening the files directly from disk. Any static web server works. For
+example, from this folder:
+
+```text
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080/`. The start page lists the examples; the
+smallest one is `examples/minimal.html`.
+
+## Your first page
+
+```html
+<div id="viewer" style="width: 100%; height: 100vh"></div>
+
+<script src="dist/newhop.global.js"></script>
+<script>
+  const presenter = new newHOP.Presenter({ mount: 'viewer' });
+
+  presenter.setScene({
+    world: { background: 0x1c2024 },
+    objects: {
+      model: { file: 'models/model.glb' }
+    }
+  });
+</script>
+```
+
+Add `new newHOP.Toolbar(presenter)` for the built-in controls. Copy the example
+closest to your goal and change its scene description; the
+[authoring documentation](docs/index.html) describes every block.
+
+## Library files
+
+| File | Use |
+| --- | --- |
+| `dist/newhop.global.js` | Self-contained browser build exposing `newHOP`. It includes Three.js, available as `newHOP.THREE`. Use it for plain HTML pages. |
+| `dist/newhop.js` | ES module build for applications with a bundler. Three.js (version 0.160 or later) is not included and must be resolvable by the application. |
+| `dist/corto.em.js` | Worker used to decode Nexus (`.nxz`) models. Keep it in the same folder as the library file that you load. |
+
+## Deploying
+
+A deployed page needs only the library file it loads, `corto.em.js` when it
+uses Nexus models, the page itself, and its model and image assets. Copy those
+to any web server or kiosk machine. Nothing is loaded from a CDN, so a
+deployment works offline.
+
+## Documentation
+
+Open `docs/index.html` (or `index.html`, then **Authoring
+documentation**). The pages cover the viewer, objects, world, helpers, spots,
+navigation, interaction, toolbar, and lighting.
+
+The package version is in `version.json` and available in a page as
+`newHOP.VERSION`.
+
+For the library source, architecture, and contribution instructions, see the
+development repository, which is separate from this package.

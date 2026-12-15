@@ -28,8 +28,8 @@ an explicit set of repository files.
   source files.
 - `dist/` contains the generated local build used by examples and later
   copied into the distribution.
-- A future distribution builder creates a clean generated package and may
-  produce an archive for a release.
+- The distribution builder (`npm run build:distribution`) creates a clean
+  generated package; the release workflow archives it for a release.
 
 The root `README.md` and `AGENTS.md` remain developer files. The distribution
 has its own README and entry page sourced from `docs/authoring/`.

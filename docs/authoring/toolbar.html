@@ -24,17 +24,20 @@
 </head>
 <body>
   <main>
-    <nav><a href="index.html">Authoring documentation index</a> · <a href="navigation.html">Navigation</a> · <a href="../../index.html">Examples</a></nav>
+    <nav><a href="index.html">Authoring documentation index</a> · <a href="navigation.html">Navigation</a> · <a href="../../index.html">Home</a></nav>
     <h1>Basic Toolbar</h1>
     <p class="lede">The optional <code>Toolbar</code> is a small set of controls built on the Presenter's public API. It is distributed with newHOP, but the Presenter does not create or require it; an application can use custom controls instead.</p>
 
     <h2>Creating a Toolbar</h2>
-    <pre><code>import { Presenter, Toolbar } from '../src/index.ts';
+    <pre><code>&lt;script src="dist/newhop.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+const { Presenter, Toolbar } = newHOP;
 
 const presenter = new Presenter({ mount: 'viewer' });
 const toolbar = new Toolbar(presenter, {
   position: 'bottom-center'
-});</code></pre>
+});
+&lt;/script&gt;</code></pre>
     <p>The toolbar is mounted in the Presenter's container by default. Set <code>mount</code> to an HTML element or element ID to place it elsewhere. The container is anchored automatically when needed.</p>
 
     <h2>Default Buttons</h2>
@@ -55,7 +58,7 @@ const toolbar = new Toolbar(presenter, {
     <table>
       <thead><tr><th>ID</th><th>Role</th><th>Repeatable</th></tr></thead>
       <tbody>
-        <tr><td><code>home</code>, <code>fit</code>, <code>zoomIn</code>, <code>zoomOut</code>, <code>measure</code>, <code>pickpoint</code>, <code>section</code>, <code>camera</code>, <code>screenshot</code>, <code>fullscreen</code></td><td>Built-in interactive controls. <code>measure</code> and <code>pickpoint</code> activate mutually exclusive auxiliary interaction modes; <code>pickpoint</code> shows the latest picked object ID and point coordinates; <code>section</code> opens X/Y/Z checkable axis buttons, a relative-position slider for each axis that enables the axis when moved, compact <code>+/-</code> inversion controls, global plane-helper visibility, and Reset. Reset returns the planes to midpoint, non-inverted, disabled clipping. <code>screenshot</code> downloads the current canvas as a PNG.</td><td>No</td></tr>
+        <tr><td><code>home</code>, <code>fit</code>, <code>zoomIn</code>, <code>zoomOut</code>, <code>measure</code>, <code>pickpoint</code>, <code>section</code>, <code>camera</code>, <code>screenshot</code>, <code>fullscreen</code></td><td>Built-in interactive controls. <code>measure</code> and <code>pickpoint</code> activate mutually exclusive auxiliary interaction modes; <code>pickpoint</code> shows the latest picked object ID and point coordinates; <code>section</code> opens X/Y/Z checkable axis buttons, a relative-position slider for each axis that enables the axis when moved, compact <code>+/-</code> inversion controls, global plane-helper visibility, and Reset. Reset returns the planes to midpoint, non-inverted, disabled clipping. <code>screenshot</code> downloads the current canvas as a PNG. <code>camera</code> toggles between perspective and orthographic projection and is highlighted while orthographic projection is active. <code>measure</code> starts distance measurement; its attached panel shows the distance between two clicked points in scene units (<code>units</code>).</td><td>No</td></tr>
         <tr><td><code>spacer</code></td><td>Fixed-size empty separation.</td><td>Yes</td></tr>
         <tr><td><code>hardrule</code></td><td>Fixed-size visual separator.</td><td>Yes</td></tr>
       </tbody>

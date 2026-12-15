@@ -1,5 +1,7 @@
 node_modules/
 dist/
+authoring-package/
+# Legacy generated output; no longer used by the build.
 distribution/
 *.tsbuildinfo
 .DS_Store

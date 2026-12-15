@@ -1,4 +1,4 @@
-# ADR 0006: Navigation Trackball Visualizer
+# ADR 0026: Navigation Trackball Visualizer
 
 ## Status
 

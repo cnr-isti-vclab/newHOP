@@ -2,9 +2,10 @@ import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rm
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distributionManifest } from './distribution-manifest.mjs';
+import { buildThirdPartyNotices, noticesPath } from './generate-third-party-notices.mjs';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const distributionDir = join(rootDir, 'distribution');
+const authoringPackageDir = join(rootDir, 'authoring-package');
 const packageJson = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
 
 function sourcePath(path) {
@@ -12,7 +13,7 @@ function sourcePath(path) {
 }
 
 function destinationPath(path) {
-  return join(distributionDir, path);
+  return join(authoringPackageDir, path);
 }
 
 function assertSourceExists(path) {
@@ -42,6 +43,19 @@ function copyDirectory(source, destination, excludedNames = []) {
   });
 }
 
+function rebaseAuthoringLinks() {
+  const docsDir = destinationPath('docs');
+  for (const entry of readdirSync(docsDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const path = join(docsDir, entry.name);
+    const text = readFileSync(path, 'utf8');
+    const rebased = text.split(/(<pre\b[\s\S]*?<\/pre>)/gi)
+      .map((part, index) => index % 2 === 0 ? part.replace(/\b(href|src)="\.\.\/\.\.\//g, '$1="../') : part)
+      .join('');
+    if (rebased !== text) writeFileSync(path, rebased);
+  }
+}
+
 function writeVersionManifest() {
   const versionPath = destinationPath('version.json');
   writeFileSync(versionPath, `${JSON.stringify({
@@ -54,12 +68,13 @@ function writeVersionManifest() {
 function validateDistribution() {
   const requiredFiles = [
     'LICENSE',
+    'THIRD-PARTY-NOTICES.md',
     'README.md',
     'index.html',
     'dist/newhop.js',
     'dist/newhop.global.js',
     'dist/corto.em.js',
-    'docs/authoring/index.html',
+    'docs/index.html',
     'examples/minimal.html'
   ];
 
@@ -86,10 +101,10 @@ function validateLocalHtmlLinks() {
       else if (path.endsWith('.html')) htmlFiles.push(path);
     }
   };
-  collectHtmlFiles(distributionDir);
+  collectHtmlFiles(authoringPackageDir);
 
   for (const file of htmlFiles) {
-    const text = readFileSync(file, 'utf8');
+    const text = readFileSync(file, 'utf8').replace(/<pre[\s\S]*?<\/pre>/g, '');
     const references = text.matchAll(/(?:href|src)="([^"]+)"/g);
     for (const reference of references) {
       const target = reference[1].split('#')[0].split('?')[0];
@@ -106,8 +121,18 @@ function readDirectory(directory) {
   return readdirSync(directory);
 }
 
-rmSync(distributionDir, { recursive: true, force: true });
-mkdirSync(distributionDir, { recursive: true });
+function updateThirdPartyNotices() {
+  const generated = buildThirdPartyNotices();
+  const existing = existsSync(noticesPath) ? readFileSync(noticesPath, 'utf8').replace(/\r\n/g, '\n') : '';
+  if (existing !== generated) {
+    writeFileSync(noticesPath, generated);
+    console.log('Updated docs/development/third-party-notices.md.');
+  }
+}
+
+updateThirdPartyNotices();
+rmSync(authoringPackageDir, { recursive: true, force: true });
+mkdirSync(authoringPackageDir, { recursive: true });
 
 for (const file of distributionManifest.files) {
   copyFile(file.source, file.destination);
@@ -117,7 +142,8 @@ for (const directory of distributionManifest.directories) {
   copyDirectory(directory.source, directory.destination, directory.exclude);
 }
 
+rebaseAuthoringLinks();
 writeVersionManifest();
 validateDistribution();
 
-console.log(`Authoring distribution ${packageJson.version} created at ${relative(rootDir, distributionDir)}.`);
+console.log(`Authoring distribution ${packageJson.version} created at ${relative(rootDir, authoringPackageDir)}.`);

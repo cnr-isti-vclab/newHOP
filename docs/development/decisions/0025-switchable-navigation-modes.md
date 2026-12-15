@@ -1,4 +1,4 @@
-# ADR 0005: Switchable Navigation Modes
+# ADR 0025: Switchable Navigation Modes
 
 ## Status
 

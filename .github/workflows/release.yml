@@ -45,11 +45,11 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          mkdir -p release-assets "authoring-package/newhop-authoring-$VERSION"
+          mkdir -p release-assets "release-staging/newhop-authoring-$VERSION"
           git archive --format=zip --prefix="newhop-developer-$VERSION/" \
             --output="release-assets/newhop-developer-$VERSION.zip" HEAD
-          cp -R distribution/. "authoring-package/newhop-authoring-$VERSION/"
-          (cd authoring-package && zip -qr "../release-assets/newhop-authoring-$VERSION.zip" "newhop-authoring-$VERSION")
+          cp -R authoring-package/. "release-staging/newhop-authoring-$VERSION/"
+          (cd release-staging && zip -qr "../release-assets/newhop-authoring-$VERSION.zip" "newhop-authoring-$VERSION")
 
       - name: Create and push release tag
         env:

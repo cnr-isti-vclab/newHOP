@@ -13,18 +13,20 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 - Model loading supports Nexus, GLB/GLTF, PLY, OBJ, STL, LAS, LAZ, and E57; LAS, LAZ, and E57 infer point-cloud rendering automatically.
 - GLB/GLTF clips are retained by name, with per-object playback, pause/resume/stop, declaration-time autoplay, time-based scrubbing, and frame-accurate playback-state listeners.
 - Helpers support explicit world-space placement; fixed-position grids no longer follow scene-bound refreshes.
-- Static HTML documentation covers navigation, objects, and spots.
+- Static HTML documentation covers the viewer, world, helpers, navigation, objects, spots, lighting, interaction, and the basic toolbar.
 - Static HTML documentation includes an Interaction reference covering tool ownership and the intended picking and click contracts.
 - Presenter screenshots support PNG, JPEG, and WebP data-URL or Blob output, timestamped downloads, and an opt-in toolbar control.
 - World backgrounds support runtime partial get/set updates and visibility toggling while retaining loaded image resources.
 - The basic Toolbar includes an optional `pickpoint` control with an attached object ID and coordinate readout.
 - Auxiliary interaction modes include configurable pickpoint feedback through `setInteractionMode(mode, options?)`.
-- Entity behavior profiles currently control bounds, clipping, generic picking, and distance measurement for imported, hotspot, and procedural entities.
+- Entity behavior profiles currently control bounds, clipping, generic picking, and distance measurement for imported, hotspot, and procedural entities; `clippable` and `measurable` override the clipping and measurement participation of a profile.
+- A generated authoring distribution (`npm run build:distribution`) and a manually triggered GitHub Release workflow produce separate developer and authoring packages. Releases use calendar versioning (`YYYY.M.D`, [Decision 0024](decisions/0024-calendar-versioning.md)).
 
 ## Next Priorities
 
 ### Navigation
 
+- Centralize navigation fallback values in exported `TRACKBALL_DEFAULTS` and `TRACKBALL_GIZMO_DEFAULTS` structures, following the defaults convention in `AGENTS.md`. The values are currently literals in `Trackball` and `TrackballGizmo`.
 - Add focused tests for limits, home view, animation interruption, subscriptions, and double-click recentering.
 - Improve the turntable interaction model based on real application experiments.
 - Decide whether named viewpoints should extend the existing save/restore API.
@@ -33,10 +35,8 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 ### Scene Blocks
 
 - Document and validate the remaining `world` and `lighting` properties.
-- Document helpers and their scene-extent behavior.
 - Extend explicit placement controls consistently across helper types and clarify which helpers follow scene bounds.
 - Keep renderer options such as antialiasing, alpha, and shadows owned by `Presenter` construction; add scene-level viewer configuration only if a concrete authoring need establishes clear ownership.
-- Decide how remaining reserved visual flags such as `clippable` and `measurable` should become operational.
 - Extend runtime transform APIs only if later use cases require additional constraints or animation support.
 
 ### NXS Loading and Rendering Rework
@@ -83,16 +83,16 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 - Add automated browser checks for the minimal and advanced examples.
 - Add unit tests for pure navigation math and limit normalization.
 - Carefully review scene disposal for both in-place scene reset and permanent Presenter/viewer removal, including animation mixers, event listeners, renderer resources, and overlapping asynchronous scene loads.
-- Add a pull-request checklist and CI workflow after the shared GitHub repository is created.
-- Keep generated bundles out of hand-edited workflows and document release generation.
+- Add a pull-request checklist and a CI workflow for ordinary commits. The manually triggered Release workflow already exists; see [release.md](release.md).
+- Keep generated bundles out of hand-edited workflows; release generation is documented in [release.md](release.md).
 
 ### Repository Preparation
 
 - Finish a small set of tests, examples, and documentation improvements before creating the public repository.
 - Curate `examples/` and its assets as the author-facing distribution set.
-- Implement and validate a generated authoring distribution from the curated files.
-- Review the MIT license and redistribution rights for bundled dependencies and example assets separately from the source-code license.
-- Review the licenses and redistribution rights for bundled model and image assets separately from the source-code license.
+- Validate the generated authoring distribution (`npm run build:distribution`) through a first run of the manual Release workflow.
+- Review the licenses and redistribution requirements for bundled dependencies. Third-party code notices are regenerated during distribution assembly and shipped as `THIRD-PARTY-NOTICES.md`.
+- The current example assets, except `examples/media/env.jpg`, were created by the Visual Computing Laboratory, ISTI-CNR, and are available under MIT. `env.jpg` comes from the [High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/), courtesy of Prof. Paul Debevec. Document the terms and confirm redistribution rights for any assets added later.
 - Define the first repository snapshot, including which generated bundles and large demonstration assets belong in Git.
 
 ## Open Questions
@@ -100,6 +100,6 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 - Should runtime state updates emit a richer event with source and phase, or is `TrackballStatus` sufficient?
 - Should `reset()` support an optional animation duration?
 - Should scene-block types expose more explicit mode-specific home-view unions while preserving the current shared navigation block?
-- Which object and spot properties should be strict errors when they are currently only reserved?
+- Which object and spot properties should be strict errors when they are unsupported or ignored?
 - Should animation playback be object-level only, or should a later API support synchronized timelines across multiple objects?
 - What default FPS, if any, should frame-based seeking use when the caller does not provide one?

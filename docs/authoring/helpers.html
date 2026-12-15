@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>newHOP helpers</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1120; --panel: #111827; --text: #e5e7eb; --muted: #aab4c3; --accent: #7dd3fc; --line: rgba(148, 163, 184, 0.24); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(145deg, #0b1120, #172033); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    main { width: min(980px, calc(100vw - 32px)); margin: 0 auto; padding: 44px 0 72px; }
+    nav { margin-bottom: 28px; } a { color: var(--accent); }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); } h2 { margin: 42px 0 12px; font-size: 1.55rem; } h3 { margin: 34px 0 10px; color: #fbbf24; font-size: 1.35rem; font-weight: 700; }
+    .lede { color: var(--muted); } pre { overflow-x: auto; margin: 14px 0 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #080d18; color: #dbeafe; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; } table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; background: rgba(17, 24, 39, 0.66); }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; } th { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="index.html">Authoring documentation index</a> · <a href="../../index.html">Home</a></nav>
+    <h1>Helpers</h1>
+    <p class="lede">The <code>helpers</code> block adds visual references to a scene: axes, a ground grid, and a box showing the extent of the content. Helpers help viewers orient themselves; they are not scene content.</p>
+    <p>Helpers do not contribute to scene bounds or camera fitting, are not cut by section planes, and never produce pick or measurement results. They are not in the <code>objects</code> or <code>spots</code> namespaces.</p>
+
+    <h2>Helpers block example</h2>
+    <pre><code>helpers: {
+  origin: { type: 'axes', size: 15 },
+  ground: { type: 'grid', size: 50, spacing: 5, color: 0x60a5fa, opacity: 0.65 },
+  extent: { type: 'sceneextent', color: 0xf472b6, opacity: 0.8 }
+}</code></pre>
+
+    <h2>Helper properties</h2>
+    <table>
+      <thead><tr><th>Property</th><th>Meaning</th><th>Units</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>type</code></td><td><code>'axes'</code>, <code>'grid'</code>, or <code>'box'</code>. <code>'sceneextent'</code> and <code>'scenebox'</code> are aliases of <code>'box'</code>.</td><td>Identifier</td><td>Required</td></tr>
+        <tr><td><code>enabled</code></td><td>Set to <code>false</code> to leave the helper out of the scene.</td><td>Boolean</td><td><code>true</code></td></tr>
+        <tr><td><code>visible</code></td><td>Initial visibility.</td><td>Boolean</td><td><code>true</code></td></tr>
+        <tr><td><code>size</code></td><td>Axes length, grid size, or fallback box size. See each type below.</td><td>Scene units</td><td><code>1</code></td></tr>
+        <tr><td><code>spacing</code></td><td>Distance between grid lines. Used by <code>'grid'</code> only.</td><td>Scene units</td><td><code>1</code></td></tr>
+        <tr><td><code>color</code></td><td>Line color of grids and boxes. Axes always use red, green, and blue.</td><td>Hex number</td><td><code>0x888888</code></td></tr>
+        <tr><td><code>opacity</code></td><td>Line opacity of grids and boxes. Axes are always opaque.</td><td>0 to 1</td><td><code>0.7</code></td></tr>
+        <tr><td><code>position</code></td><td>Explicit helper position. For a grid, setting it fixes the grid's placement and size.</td><td>Scene units</td><td>Depends on type</td></tr>
+        <tr><td><code>rotation</code></td><td>Euler rotation in X, Y, Z order.</td><td>Degrees</td><td><code>[0, 0, 0]</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Helper types</h2>
+    <h3><code>axes</code></h3>
+    <p>Draws the X (red), Y (green), and Z (blue) axes from the helper position. <code>size</code> is the length of each axis.</p>
+
+    <h3><code>grid</code></h3>
+    <p>Draws a ground grid. Its plane follows <code>navigation.upAxis</code>: the XZ plane for Y-up scenes and the XY plane for Z-up scenes.</p>
+    <p>If <code>position</code> is omitted, the grid follows the scene. It is centered under the content on the base of the scene bounds and sized to about one and a half times the bounds diagonal, never smaller than <code>size</code>. It is resized and repositioned as objects load, are removed, or are transformed. If <code>position</code> is provided, the grid keeps that position and exactly <code>size</code> units across, and does not follow the scene.</p>
+    <p><code>spacing</code> sets the line distance at creation. A grid that follows the scene is scaled uniformly as the scene changes, so its line distance scales with it.</p>
+
+    <h3><code>box</code></h3>
+    <p>Draws a wireframe box around the extent of the scene content and updates as objects load or change. It is a visual aid only. While the scene is empty, it shows a cube of <code>size</code> centered at the origin.</p>
+
+    <h2>Runtime</h2>
+    <p>Helpers are declared in the scene description. <code>presenter.getHelperIds()</code> returns the identifiers of the helpers currently in the scene. Loading a new scene with <code>setScene()</code> replaces them.</p>
+    <pre><code>const helperIds = presenter.getHelperIds(); // ['origin', 'ground', 'extent']</code></pre>
+  </main>
+</body>
+</html>
