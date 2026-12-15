@@ -20,7 +20,7 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 - The basic Toolbar includes an optional `pickpoint` control with an attached object ID and coordinate readout.
 - Auxiliary interaction modes include configurable pickpoint feedback through `setInteractionMode(mode, options?)`.
 - Entity behavior profiles currently control bounds, clipping, generic picking, and distance measurement for imported, hotspot, and procedural entities; `clippable` and `measurable` override the clipping and measurement participation of a profile.
-- A generated authoring distribution (`npm run build:distribution`) and a manually triggered GitHub Release workflow produce separate developer and authoring packages. Releases use calendar versioning (`YYYY.M.D`, [Decision 0024](decisions/0024-calendar-versioning.md)).
+- A generated authoring distribution (`npm run build:distribution`) and a manually triggered GitHub Release workflow produce an authoring package. GitHub provides source archives for the release tag. Releases use calendar versioning (`YYYY.M.D`, [Decision 0024](decisions/0024-calendar-versioning.md)).
 
 ## Next Priorities
 
@@ -90,7 +90,6 @@ This is a working plan, not a promise of release dates. Keep entries small enoug
 
 - Finish a small set of tests, examples, and documentation improvements before creating the public repository.
 - Curate `examples/` and its assets as the author-facing distribution set.
-- Validate the generated authoring distribution (`npm run build:distribution`) through a first run of the manual Release workflow.
 - Review the licenses and redistribution requirements for bundled dependencies. Third-party code notices are regenerated during distribution assembly and shipped as `THIRD-PARTY-NOTICES.md`.
 - The current example assets, except `examples/media/env.jpg`, were created by the Visual Computing Laboratory, ISTI-CNR, and are available under MIT. `env.jpg` comes from the [High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/), courtesy of Prof. Paul Debevec. Document the terms and confirm redistribution rights for any assets added later.
 - Define the first repository snapshot, including which generated bundles and large demonstration assets belong in Git.

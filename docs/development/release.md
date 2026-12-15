@@ -67,13 +67,14 @@ Inspect the generated package manually:
 - Select the branch or commit containing the release.
 - Choose **Run workflow**.
 
-The manually triggered workflow validates the package version, builds both
-packages, creates the version tag, creates the GitHub Release, and uploads:
+The manually triggered workflow validates the package version, builds the
+authoring package, creates the version tag and GitHub Release, and uploads:
 
 ```text
-newhop-source-YYYY.M.D.zip
 newhop-authoring-YYYY.M.D.zip
 ```
+
+GitHub also provides its standard source code ZIP and tarball for the tag.
 
 The workflow does not run for ordinary commits or tags.
 

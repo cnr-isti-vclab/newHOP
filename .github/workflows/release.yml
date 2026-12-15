@@ -41,13 +41,11 @@ jobs:
       - name: Build and validate authoring distribution
         run: npm run build:distribution
 
-      - name: Create release archives
+      - name: Create authoring archive
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p release-assets "release-staging/newhop-authoring-$VERSION"
-          git archive --format=zip --prefix="newhop-source-$VERSION/" \
-            --output="release-assets/newhop-source-$VERSION.zip" HEAD
           cp -R authoring-package/. "release-staging/newhop-authoring-$VERSION/"
           (cd release-staging && zip -qr "../release-assets/newhop-authoring-$VERSION.zip" "newhop-authoring-$VERSION")
 
@@ -67,5 +65,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "newHOP $VERSION" \
             --generate-notes \
-            "release-assets/newhop-source-$VERSION.zip" \
             "release-assets/newhop-authoring-$VERSION.zip"

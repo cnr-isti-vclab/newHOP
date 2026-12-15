@@ -171,5 +171,6 @@ recreates the ignored `authoring-package/` directory, writes `version.json`, and
 checks required files and local HTML links. It also regenerates
 `docs/development/third-party-notices.md` from the installed dependencies and
 copies it into the package. The manually triggered release
-workflow uses it to produce the authoring package; see the
+workflow uploads the authoring package; GitHub provides the standard source
+archives for the release tag. See the
 [release checklist](release.md).
