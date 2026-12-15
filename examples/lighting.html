@@ -49,8 +49,8 @@
       <div>Laurana + gargoyle with scene lights and a camera flashlight.</div>
       <div>White probe cube: blue top, red underside, blended sides.</div>
       <div class="light-controls">
-        <label><input type="checkbox" data-light="fill"> Hemisphere fill</label>
-        <label><input type="checkbox" data-light="key"> Directional key</label>
+        <label><input type="checkbox" data-light="fill" checked> Hemisphere fill</label>
+        <label><input type="checkbox" data-light="key" checked> Directional key</label>
         <label><input type="checkbox" data-light="rim"> Point rim</label>
         <label><input type="checkbox" data-light="accent"> Spot accent</label>
       </div>
@@ -140,7 +140,12 @@
             color: 0xfff1d6,
             intensity: 2.0,
             position: [500, 900, 700],
-            target: [0, 100, 0],
+            target: [0, 100, 0]
+          },
+          rim: {
+            type: 'point',
+            enabled: false,
+            color: 0x7dd3fc,
             intensity: 250000,
             position: [-500, 450, 350],
             distance: 1800,
@@ -188,7 +193,7 @@
       helpers: {
         origin: { type: 'axes', size: 300, color: 0xfbbf24 },
         ground: { type: 'grid', size: 10, spacing: 1, color: 0x64748b, opacity: 0.45 },
-        extent: { type: 'sceneextent', color: 0xf472b6, opacity: 0.7 }
+        extent: { type: 'sceneextent', visible: false, color: 0xf472b6, opacity: 0.7 }
       },
       objects: {
         laurana: {

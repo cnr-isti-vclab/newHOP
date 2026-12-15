@@ -8,33 +8,25 @@ Node.js, or internet connection is required.
 ## Contents
 
 ```text
-index.html               start page: examples and documentation
+index.html               start page
 dist/                    built library
-examples/                working example pages and their model assets
+examples/                working example pages and their assets
 docs/                    authoring reference
 version.json             package version
 LICENSE                  newHOP license (MIT)
 THIRD-PARTY-NOTICES.md   licenses of the software included in the library
 ```
 
-Except for `examples/media/env.jpg`, the included example assets were created
-by the Visual Computing Laboratory, ISTI-CNR, and are available under the MIT
-license in `LICENSE`. `env.jpg` comes from the
-[High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/),
-courtesy of Prof. Paul Debevec.
+The included example assets were created by the Visual Computing Laboratory, ISTI-CNR, and are available under the MIT license in `LICENSE`. Envmap `examples/media/env.jpg` comes from the [High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/), courtesy of Prof. Paul Debevec.
 
 ## Quick start
 
 Models are loaded with network requests, so serve the package over HTTP instead
-of opening the files directly from disk. Any static web server works. For
-example, from this folder:
-
-```text
-python -m http.server 8080
-```
-
-Then open `http://localhost:8080/`. The start page lists the examples; the
-smallest one is `examples/minimal.html`.
+of opening the files directly from disk. Nexus (`.nxz` and `.nxs`) models
+require a server that supports HTTP byte-range requests, such as a properly
+configured Apache or nginx server. Python 3.11's built-in `http.server` does not
+support these requests. Open the server's URL for the package root; the start
+page lists the examples, and the smallest one is `examples/minimal.html`.
 
 ## Your first page
 
@@ -70,8 +62,8 @@ closest to your goal and change its scene description; the
 
 A deployed page needs only the library file it loads, `corto.em.js` when it
 uses Nexus models, the page itself, and its model and image assets. Copy those
-to any web server or kiosk machine. Nothing is loaded from a CDN, so a
-deployment works offline.
+to a web server or kiosk machine; Nexus models require HTTP byte-range support.
+Nothing is loaded from a CDN, so a deployment works offline.
 
 ## Documentation
 

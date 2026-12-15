@@ -11,6 +11,7 @@ import { SplatMesh } from '@sparkjsdev/spark';
 import { load } from '@loaders.gl/core';
 import { LASLoader } from '@loaders.gl/las';
 import { convertE57ToXyz } from './E57Decoder';
+import { openNexusWithHeaderRecovery } from './NexusHeaderRecovery';
 import type { MaterialProperties, ModelFormat } from '../types/SceneTypes';
 export interface ModelLoadDefinition {
   format?: ModelFormat;
@@ -99,7 +100,7 @@ export class ModelLoader {
       return new Promise<THREE.Object3D>((resolve, reject) => {
         let nexus: Nexus3D;
         try {
-          nexus = new Nexus3D(url, this.renderer, {
+          nexus = new Nexus3D('', this.renderer, {
             material: createNexusMaterial(definition),
             onLoad: (loadedNexus: Nexus3D) => {
               normalizeNexusTexture(loadedNexus);
@@ -109,6 +110,7 @@ export class ModelLoader {
             }
           });
           nexus.userData.newHOPNexus = nexus;
+          openNexusWithHeaderRecovery(nexus, url, reject);
         } catch (error) {
           reject(error);
         }
