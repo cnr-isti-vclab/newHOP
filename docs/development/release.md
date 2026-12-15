@@ -50,17 +50,10 @@ Inspect the generated package manually:
 
 - Review the generated distribution size.
 - Check model, texture, worker, and WASM assets.
-- Except for `examples/media/env.jpg`, the current example assets were created
-  by the Visual Computing Laboratory, ISTI-CNR, and are available under MIT.
-  `env.jpg` comes from the [High-Resolution Light Probe Image Gallery](https://vgl.ict.usc.edu/Data/HighResProbes/),
-  courtesy of Prof. Paul Debevec. Confirm redistribution rights and document
-  the terms for any assets added later.
+- Confirm redistribution rights and document the terms for any assets added later.
 - The distribution build regenerates `docs/development/third-party-notices.md`
   and copies it into the package as `THIRD-PARTY-NOTICES.md`. Review and commit
-  any changes before publishing so the developer archive includes them. Nexus
-  and its `corto.em.js` worker are maintained
-  by the same laboratory; confirm the copyright line in
-  `scripts/generate-third-party-notices.mjs` if it changes.
+  any changes before publishing so the source archive includes them.
 - Confirm no secrets, logs, local paths, or workbench content are included.
 - Review the generated bundles for the expected version.
 
@@ -78,7 +71,7 @@ The manually triggered workflow validates the package version, builds both
 packages, creates the version tag, creates the GitHub Release, and uploads:
 
 ```text
-newhop-developer-YYYY.M.D.zip
+newhop-source-YYYY.M.D.zip
 newhop-authoring-YYYY.M.D.zip
 ```
 

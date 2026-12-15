@@ -46,8 +46,8 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p release-assets "release-staging/newhop-authoring-$VERSION"
-          git archive --format=zip --prefix="newhop-developer-$VERSION/" \
-            --output="release-assets/newhop-developer-$VERSION.zip" HEAD
+          git archive --format=zip --prefix="newhop-source-$VERSION/" \
+            --output="release-assets/newhop-source-$VERSION.zip" HEAD
           cp -R authoring-package/. "release-staging/newhop-authoring-$VERSION/"
           (cd release-staging && zip -qr "../release-assets/newhop-authoring-$VERSION.zip" "newhop-authoring-$VERSION")
 
@@ -67,5 +67,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "newHOP $VERSION" \
             --generate-notes \
-            "release-assets/newhop-developer-$VERSION.zip" \
+            "release-assets/newhop-source-$VERSION.zip" \
             "release-assets/newhop-authoring-$VERSION.zip"
