@@ -41,6 +41,9 @@ jobs:
       - name: Build and validate authoring distribution
         run: npm run build:distribution
 
+      - name: Validate ESM consumer builds
+        run: npm run test:esm
+
       - name: Create authoring archive
         env:
           VERSION: ${{ steps.version.outputs.version }}

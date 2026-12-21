@@ -156,6 +156,10 @@ The library builds as:
 - Nexus worker beside the bundles: `dist/corto.em.js`
 - LAS/LAZ worker beside the bundles: `dist/las-worker.js`
 
+The ESM build leaves Three.js external and treats it as an ES module when
+converting CommonJS dependencies, so downstream builds can use standard
+Three.js exports. The global build includes Three.js.
+
 Examples remain plain HTML/JavaScript and load the generated global bundle from `dist/newhop.global.js`. This keeps the examples aligned with the local build that is validated and later packaged for authors.
 
 The repository is also the source for a separate authoring distribution. The

@@ -30,6 +30,7 @@ From the repository root:
 npm install
 npm run typecheck
 npm run build
+npm run test:esm
 npm run build:distribution
 ```
 

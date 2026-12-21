@@ -59,6 +59,9 @@ export default defineConfig(({ mode }) => ({
   ],
   build: {
     emptyOutDir: mode === 'esm',
+    commonjsOptions: {
+      esmExternals: ['three']
+    },
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'newHOP',

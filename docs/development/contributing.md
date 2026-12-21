@@ -29,10 +29,13 @@ Run these from `newHOP/`:
 ```text
 npm run typecheck
 npm run build
+npm run test:esm
 ```
 
 The build performs TypeScript checking and creates ESM and global bundles in
 `dist/`. Examples load these bundles, so rebuild after library changes.
+`test:esm` checks the built ESM bundle's Three.js imports and a downstream Vite
+build; run it after building.
 
 `npm run build:distribution` runs the build and then creates the generated,
 ignored authoring package in `authoring-package/`. Run it only when debugging the
