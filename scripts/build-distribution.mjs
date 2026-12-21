@@ -56,6 +56,13 @@ function rebaseAuthoringLinks() {
   }
 }
 
+function removeSourceMapReference() {
+  const path = destinationPath('dist/newhop.js');
+  const text = readFileSync(path, 'utf8');
+  const withoutReference = text.replace(/\r?\n\/\/# sourceMappingURL=newhop\.js\.map\s*$/, '\n');
+  if (withoutReference !== text) writeFileSync(path, withoutReference);
+}
+
 function writeVersionManifest() {
   const versionPath = destinationPath('version.json');
   writeFileSync(versionPath, `${JSON.stringify({
@@ -74,6 +81,7 @@ function validateDistribution() {
     'dist/newhop.js',
     'dist/newhop.global.js',
     'dist/corto.em.js',
+    'dist/las-worker.js',
     'docs/index.html',
     'examples/minimal.html'
   ];
@@ -142,6 +150,7 @@ for (const directory of distributionManifest.directories) {
   copyDirectory(directory.source, directory.destination, directory.exclude);
 }
 
+removeSourceMapReference();
 rebaseAuthoringLinks();
 writeVersionManifest();
 validateDistribution();

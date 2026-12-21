@@ -125,7 +125,7 @@ The default elevation range is `[-90, 90]`. Elevation limits may include the exa
 
 ## Scene Loading
 
-Model formats currently supported by `ModelLoader` are Nexus (`.nxz`, `.nxs`), GLB/GLTF, PLY, OBJ, STL, LAS, LAZ, and E57. Authors can override URL-extension inference with the object or spot `format` property for extensionless endpoints; its default is `auto`. Object `type` explicitly selects the rendering representation for ambiguous sources: `model` uses mesh rendering, `pointcloud` converts loaded geometry to indexed-free `THREE.Points`, and `splat` uses Spark's `SplatMesh` loader for Gaussian-splat PLY files. LAS, LAZ, and E57 are unambiguous point-cloud formats and infer `pointcloud` rendering automatically, including when `type: 'model'` is supplied. LAS/LAZ decoding uses loaders.gl; E57 decoding uses the browser WASM decoder from `web-e57`, initialized lazily so the global IIFE remains synchronous until an E57 asset is requested. Nexus loads asynchronously and uses the Corto worker. Built libraries discover the worker beside their own script or module URL; during source-based Vite development, the worker is served at `/nexus3d/corto.em.js`. One shared `SparkRenderer` is added lazily for splats. Splats retain object transforms, visibility, tags, scene bounds, and runtime removal, but do not participate in mesh material or GLB animation controls.
+Model formats currently supported by `ModelLoader` are Nexus (`.nxz`, `.nxs`), GLB/GLTF, PLY, OBJ, STL, LAS, LAZ, and E57. Authors can override URL-extension inference with the object or spot `format` property for extensionless endpoints; its default is `auto`. Object `type` explicitly selects the rendering representation for ambiguous sources: `model` uses mesh rendering, `pointcloud` converts loaded geometry to indexed-free `THREE.Points`, and `splat` uses Spark's `SplatMesh` loader for Gaussian-splat PLY files. LAS, LAZ, and E57 are unambiguous point-cloud formats and infer `pointcloud` rendering automatically, including when `type: 'model'` is supplied. LAS/LAZ decoding uses the loaders.gl worker; E57 decoding uses the browser WASM decoder from `web-e57`, initialized lazily so the global IIFE remains synchronous until an E57 asset is requested. Nexus loads asynchronously and uses the Corto worker. Built libraries discover both workers beside their own script or module URL; during source-based Vite development, the workers are served at `/nexus3d/corto.em.js` and `/loaders.gl/las-worker.js`. One shared `SparkRenderer` is added lazily for splats. Splats retain object transforms, visibility, tags, scene bounds, and runtime removal, but do not participate in mesh material or GLB animation controls.
 
 GLB/GLTF animation clips are retained by name. Clips without a glTF name are exposed as `Animation 1`, `Animation 2`, and so on. Each animated object owns its `THREE.AnimationMixer`; the Presenter updates active mixers from render-loop delta time and disposes them with the object. Runtime controls include clip discovery, play, pause, resume, stop, and time-based scrubbing with `once`, `loop`, and `pingpong` modes. `getObjectAnimationTime()` and `onObjectAnimationUpdate()` expose effective clip time, including the corrected forward/reverse time mapping for pingpong playback. An object's `animation.clip` is optional for autoplay; when omitted, the first clip is selected.
 
@@ -154,6 +154,7 @@ The library builds as:
 - ESM: `dist/newhop.js`
 - global bundle: `dist/newhop.global.js`
 - Nexus worker beside the bundles: `dist/corto.em.js`
+- LAS/LAZ worker beside the bundles: `dist/las-worker.js`
 
 Examples remain plain HTML/JavaScript and load the generated global bundle from `dist/newhop.global.js`. This keeps the examples aligned with the local build that is validated and later packaged for authors.
 
@@ -161,7 +162,9 @@ The repository is also the source for a separate authoring distribution. The
 distribution builder collects the built files from `dist/`, curated
 examples and redistributable assets from `examples/`, and author-facing
 material from `docs/authoring/` into the package's `docs/` directory. Links
-from those pages to the package root are rebased during assembly. Developer
+from those pages to the package root are rebased during assembly. The ESM source
+map is kept in the developer build but excluded from the package, along with
+its reference in the packaged ESM bundle. Developer
 documentation, root project files, and ignored `workbench/` content remain
 outside that package. See
 [Decision 0023](decisions/0023-authoring-distribution-boundary.md).

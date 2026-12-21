@@ -3,6 +3,10 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const packageVersion = (JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8')) as { version: string }).version;
+const workers = [
+  { route: '/nexus3d/corto.em.js', fileName: 'corto.em.js', source: 'node_modules/nexus3d/dist/corto.em.js' },
+  { route: '/loaders.gl/las-worker.js', fileName: 'las-worker.js', source: 'node_modules/@loaders.gl/las/dist/las-worker.js' }
+];
 
 export default defineConfig(({ mode }) => ({
   define: {
@@ -32,21 +36,24 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     {
-      name: 'serve-nexus-worker',
+      name: 'newhop-workers',
       configureServer(server) {
-        const workerPath = resolve(__dirname, 'node_modules/nexus3d/dist/corto.em.js');
-        server.middlewares.use('/nexus3d/corto.em.js', (_request, response, next) => {
-          response.setHeader('Content-Type', 'text/javascript');
-          createReadStream(workerPath).on('error', next).pipe(response);
-        });
+        for (const worker of workers) {
+          const workerPath = resolve(__dirname, worker.source);
+          server.middlewares.use(worker.route, (_request, response, next) => {
+            response.setHeader('Content-Type', 'text/javascript');
+            createReadStream(workerPath).on('error', next).pipe(response);
+          });
+        }
       },
       generateBundle() {
-        const workerPath = resolve(__dirname, 'node_modules/nexus3d/dist/corto.em.js');
-        this.emitFile({
-          type: 'asset',
-          fileName: 'corto.em.js',
-          source: readFileSync(workerPath)
-        });
+        for (const worker of workers) {
+          this.emitFile({
+            type: 'asset',
+            fileName: worker.fileName,
+            source: readFileSync(resolve(__dirname, worker.source))
+          });
+        }
       }
     }
   ],

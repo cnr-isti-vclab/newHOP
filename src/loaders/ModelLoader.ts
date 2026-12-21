@@ -50,6 +50,9 @@ const libraryUrl = __NEWHOP_LIBRARY_URL__;
 const nexusWorkerDirectory = libraryUrl
   ? new URL('.', libraryUrl).href.replace(/\/$/, '')
   : new URL('/nexus3d', window.location.origin).href;
+const lasWorkerUrl = libraryUrl
+  ? new URL('las-worker.js', libraryUrl).href
+  : new URL('/loaders.gl/las-worker.js', window.location.origin).href;
 
 export interface ModelLoaderConfig {
   renderer: THREE.WebGLRenderer;
@@ -148,6 +151,7 @@ export class ModelLoader {
     if (format === 'las' || format === 'laz') {
       const data = await load(url, LASLoader, {
         las: {
+          workerUrl: lasWorkerUrl,
           shape: 'mesh',
           fp64: false,
           skip: 1,

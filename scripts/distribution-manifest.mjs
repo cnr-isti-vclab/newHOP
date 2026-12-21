@@ -6,7 +6,7 @@ export const distributionManifest = {
     { source: 'docs/authoring/distribution-index.html', destination: 'index.html' }
   ],
   directories: [
-    { source: 'dist', destination: 'dist' },
+    { source: 'dist', destination: 'dist', exclude: ['newhop.js.map'] },
     { source: 'examples', destination: 'examples' },
     { source: 'docs/authoring', destination: 'docs', exclude: ['README.md', 'AGENTS.md', 'distribution-index.html'] }
   ]

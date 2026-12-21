@@ -91,7 +91,7 @@ presenter.removeObject('newMarker');</code></pre>
     <h3>Files</h3>
 
     <h4>Mesh and model formats</h4>
-    <p>Set <code>file</code> to load a model or point cloud. Supported formats are <code>.nxz</code>, <code>.nxs</code>, <code>.glb</code>, <code>.gltf</code>, <code>.ply</code>, <code>.obj</code>, <code>.stl</code>, <code>.las</code>, <code>.laz</code>, and <code>.e57</code>. The loader normally infers the format from the URL; set <code>format</code> explicitly when a server endpoint does not expose a filename extension. Nexus models require HTTP byte-range support from the server. LAS, LAZ, and E57 are always rendered as point clouds; PLY remains a mesh unless <code>type: 'pointcloud'</code> is set.</p>
+    <p>Set <code>file</code> to load a model or point cloud. Supported formats are <code>.nxz</code>, <code>.nxs</code>, <code>.glb</code>, <code>.gltf</code>, <code>.ply</code>, <code>.obj</code>, <code>.stl</code>, <code>.las</code>, <code>.laz</code>, and <code>.e57</code>. The loader normally infers the format from the URL; set <code>format</code> explicitly when a server endpoint does not expose a filename extension. Nexus models require HTTP byte-range support from the server. LAS/LAZ decoding requires <code>las-worker.js</code> beside the loaded library. LAS, LAZ, and E57 are always rendered as point clouds; PLY remains a mesh unless <code>type: 'pointcloud'</code> is set.</p>
     <pre><code>objects: {
   sculpture: {
     file: 'models/sculpture.obj',

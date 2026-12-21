@@ -40,14 +40,15 @@ page lists the examples, and the smallest one is `examples/minimal.html`.
   presenter.setScene({
     world: { background: 0x1c2024 },
     objects: {
-      model: { file: 'models/model.glb' }
+      model: { file: 'examples/models/pumpkin.glb' }
     }
   });
 </script>
 ```
 
-Add `new newHOP.Toolbar(presenter)` for the built-in controls. Copy the example
-closest to your goal and change its scene description; the
+This page uses a model included in the package; replace its path with your own
+model when ready. Add `new newHOP.Toolbar(presenter)` for the built-in controls.
+Copy the example closest to your goal and change its scene description; the
 [authoring documentation](docs/index.html) describes every block.
 
 ## Library files
@@ -57,13 +58,15 @@ closest to your goal and change its scene description; the
 | `dist/newhop.global.js` | Self-contained browser build exposing `newHOP`. It includes Three.js, available as `newHOP.THREE`. Use it for plain HTML pages. |
 | `dist/newhop.js` | ES module build for applications with a bundler. Three.js (version 0.160 or later) is not included and must be resolvable by the application. |
 | `dist/corto.em.js` | Worker used to decode Nexus (`.nxz`) models. Keep it in the same folder as the library file that you load. |
+| `dist/las-worker.js` | Worker used to decode LAS/LAZ point clouds. Keep it in the same folder as the library file that you load. |
 
 ## Deploying
 
-A deployed page needs only the library file it loads, `corto.em.js` when it
-uses Nexus models, the page itself, and its model and image assets. Copy those
-to a web server or kiosk machine; Nexus models require HTTP byte-range support.
-Nothing is loaded from a CDN, so a deployment works offline.
+A deployed page needs the library file it loads, `corto.em.js` for Nexus models,
+`las-worker.js` for LAS/LAZ point clouds, the page itself, and its model and
+image assets. Copy those to a web server or kiosk machine; Nexus models require
+HTTP byte-range support. Nothing is loaded from a CDN, so a deployment works
+offline.
 
 ## Documentation
 

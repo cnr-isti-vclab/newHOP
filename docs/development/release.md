@@ -41,7 +41,8 @@ Inspect the generated package manually:
 
 - Open `authoring-package/index.html`.
 - Open representative examples from `authoring-package/examples/`.
-- Check that `authoring-package/dist/corto.em.js` is beside the built libraries.
+- Check that `authoring-package/dist/corto.em.js` and `las-worker.js` are
+  beside the built libraries.
 - Check `authoring-package/version.json`.
 - Confirm developer-only files are absent.
 - Test the package from a served directory rather than from `file://`.
@@ -90,4 +91,5 @@ breaking changes for authors.
 - Open the distribution landing page and representative examples.
 - Verify the version shown in `version.json` and by the built library.
 - Confirm Nexus models can locate `corto.em.js`.
+- Confirm LAS/LAZ models can locate `las-worker.js` without a CDN.
 - Record any release-specific follow-up work in the developer roadmap.
