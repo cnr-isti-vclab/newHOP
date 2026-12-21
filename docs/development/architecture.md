@@ -160,6 +160,9 @@ The ESM build leaves Three.js external and treats it as an ES module when
 converting CommonJS dependencies, so downstream builds can use standard
 Three.js exports. The global build includes Three.js.
 
+The optional toolbar defaults to Home, zoom in, zoom out, and fullscreen; Fit
+remains available through an explicit button list.
+
 Examples remain plain HTML/JavaScript and load the generated global bundle from `dist/newhop.global.js`. This keeps the examples aligned with the local build that is validated and later packaged for authors.
 
 The repository is also the source for a separate authoring distribution. The

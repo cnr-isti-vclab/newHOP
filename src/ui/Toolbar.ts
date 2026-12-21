@@ -29,7 +29,7 @@ export interface ToolbarConfig {
   onCustomButton?: (id: string, event: MouseEvent) => void;
 }
 
-const DEFAULT_BUTTONS: ToolbarItem[] = ['home', 'fit', 'zoomIn', 'zoomOut', 'fullscreen'];
+const DEFAULT_BUTTONS: ToolbarItem[] = ['home', 'zoomIn', 'zoomOut', 'fullscreen'];
 
 interface ButtonSpec {
   kind: 'button';
