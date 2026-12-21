@@ -61,6 +61,12 @@
     <h2>Loading a scene</h2>
     <p><code>presenter.setScene(description)</code> replaces the current content with the scene described by the <a href="world.html">world</a>, <a href="navigation.html">navigation</a>, <a href="illumination.html">lighting</a>, <a href="helpers.html">helpers</a>, <a href="objects.html">objects</a>, and <a href="spots.html">spots</a> blocks. It returns a promise that resolves after the content has loaded and the initial view has been fitted.</p>
     <pre><code>await presenter.setScene({ /* blocks */ });</code></pre>
+    <p>If loading rejects, scene-ready listeners are not called. Unhandled promise rejections are reported in the browser console; catch the error if the page should display a message or handle it another way.</p>
+    <pre><code>try {
+  await presenter.setScene({ /* blocks */ });
+} catch (error) {
+  console.error('Scene loading failed:', error);
+}</code></pre>
     <p>Use <code>onSceneReady()</code> to run code once every object has finished loading.</p>
     <pre><code>const unsubscribe = presenter.onSceneReady(() =&gt; {
   console.log('Scene ready');
