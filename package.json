@@ -10,7 +10,7 @@
     "build:esm": "vite build --mode esm",
     "build:global": "vite build --mode global",
     "build:distribution": "npm run build && node scripts/build-distribution.mjs",
-    "test:esm": "node --test scripts/esm-build.test.mjs",
+    "test:esm": "node --test tests/esm-build.test.mjs",
     "notices": "node scripts/generate-third-party-notices.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit"

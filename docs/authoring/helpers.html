@@ -27,7 +27,7 @@
     <pre><code>helpers: {
   origin: { type: 'axes', size: 15 },
   ground: { type: 'grid', size: 50, spacing: 5, color: 0x60a5fa, opacity: 0.65 },
-  extent: { type: 'sceneextent', color: 0xf472b6, opacity: 0.8 }
+  extent: { type: 'sceneextent', color: 0xf472b6, opacity: 0.8, visible: false }
 }</code></pre>
 
     <h2>Helper properties</h2>
@@ -35,8 +35,7 @@
       <thead><tr><th>Property</th><th>Meaning</th><th>Units</th><th>Default</th></tr></thead>
       <tbody>
         <tr><td><code>type</code></td><td><code>'axes'</code>, <code>'grid'</code>, or <code>'box'</code>. <code>'sceneextent'</code> and <code>'scenebox'</code> are aliases of <code>'box'</code>.</td><td>Identifier</td><td>Required</td></tr>
-        <tr><td><code>enabled</code></td><td>Set to <code>false</code> to leave the helper out of the scene.</td><td>Boolean</td><td><code>true</code></td></tr>
-        <tr><td><code>visible</code></td><td>Initial visibility.</td><td>Boolean</td><td><code>true</code></td></tr>
+        <tr><td><code>visible</code></td><td>Whether the helper is rendered. A hidden helper remains in the scene and can be shown at runtime with <code>presenter.setHelperVisibility()</code>.</td><td>Boolean</td><td><code>true</code></td></tr>
         <tr><td><code>size</code></td><td>Axes length, grid size, or fallback box size. See each type below.</td><td>Scene units</td><td><code>1</code></td></tr>
         <tr><td><code>spacing</code></td><td>Distance between grid lines. Used by <code>'grid'</code> only.</td><td>Scene units</td><td><code>1</code></td></tr>
         <tr><td><code>color</code></td><td>Line color of grids and boxes. Axes always use red, green, and blue.</td><td>Hex number</td><td><code>0x888888</code></td></tr>
@@ -59,8 +58,10 @@
     <p>Draws a wireframe box around the extent of the scene content and updates as objects load or change. It is a visual aid only. While the scene is empty, it shows a cube of <code>size</code> centered at the origin.</p>
 
     <h2>Runtime</h2>
-    <p>Helpers are declared in the scene description. <code>presenter.getHelperIds()</code> returns the identifiers of the helpers currently in the scene. Loading a new scene with <code>setScene()</code> replaces them.</p>
+    <p>Helpers are declared in the scene description. <code>presenter.getHelperIds()</code> returns the identifiers of the helpers currently in the scene, including helpers initialized with <code>visible: false</code>. Use <code>setHelperVisibility(id, visible)</code> to show or hide a helper without rebuilding the scene. Loading a new scene with <code>setScene()</code> replaces them.</p>
     <pre><code>const helperIds = presenter.getHelperIds(); // ['origin', 'ground', 'extent']</code></pre>
+    <pre><code>presenter.setHelperVisibility('ground', false);
+presenter.setHelperVisibility('ground', true);</code></pre>
   </main>
 </body>
 </html>

@@ -280,6 +280,14 @@ export class Presenter {
     return this.helperRoot.children.map((helper) => helper.name).filter(Boolean);
   }
 
+  setHelperVisibility(id: string, visible: boolean): void {
+    const helper = this.helperRoot.children.find((child) =>
+      child.name === id && !child.userData.clippingPlaneHelper
+    );
+    if (!helper) throw new Error(`Helper "${id}" was not found.`);
+    helper.visible = visible;
+  }
+
   getSceneLightIds(): string[] {
     return this.lighting.getSceneLightIds();
   }
@@ -550,8 +558,6 @@ export class Presenter {
   }
 
   private addHelper(id: string, definition: HelperDefinition): void {
-    if (definition.enabled === false) return;
-
     const size = definition.size ?? 1;
     const spacing = definition.spacing ?? 1;
     const color = definition.color ?? 0x888888;

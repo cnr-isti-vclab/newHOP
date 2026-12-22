@@ -1,5 +1,11 @@
 import * as THREE from 'three';
-import type { UpAxis } from '../types/SceneTypes';
+import type { DirectionalShadowCameraConfig, UpAxis } from '../types/SceneTypes';
+
+const SHADOW_DEFAULTS = {
+  bias: -0.0001,
+  normalBias: 0.02,
+  mapSize: 1024
+} as const;
 
 export type SceneLightType = 'ambient' | 'hemisphere' | 'directional' | 'point' | 'spot';
 
@@ -31,6 +37,10 @@ export interface SceneLightDefinition {
   penumbra?: number;
   groundColor?: number;
   castShadow?: boolean;
+  shadowCamera?: DirectionalShadowCameraConfig;
+  shadowBias?: number;
+  shadowNormalBias?: number;
+  shadowMapSize?: number;
 }
 
 export interface SceneLightingDescription {
@@ -211,8 +221,8 @@ export class LightingManager {
     this.sceneLightDefinitions.set(id, cloneSceneLightDefinition(definition));
     this.scene.add(light);
     if ((light instanceof THREE.DirectionalLight || light instanceof THREE.SpotLight) && light.castShadow) {
-      light.shadow.bias = -0.0001;
-      light.shadow.normalBias = 0.02;
+      light.shadow.bias = definition.shadowBias ?? SHADOW_DEFAULTS.bias;
+      light.shadow.normalBias = definition.shadowNormalBias ?? SHADOW_DEFAULTS.normalBias;
     }
     const directionalLike = light as THREE.DirectionalLight | THREE.SpotLight;
     if ('target' in directionalLike && directionalLike.target) {
@@ -259,7 +269,8 @@ function cloneSceneLightDefinition(definition: SceneLightDefinition): SceneLight
     ...definition,
     position: definition.position ? [...definition.position] as [number, number, number] : undefined,
     rotation: definition.rotation ? [...definition.rotation] as [number, number, number] : undefined,
-    target: definition.target ? [...definition.target] as [number, number, number] : undefined
+    target: definition.target ? [...definition.target] as [number, number, number] : undefined,
+    shadowCamera: definition.shadowCamera ? { ...definition.shadowCamera } : undefined
   };
 }
 
@@ -302,6 +313,31 @@ function createSceneLight(definition: SceneLightDefinition): THREE.Light {
     );
   }
   if ('castShadow' in light) light.castShadow = castShadow;
+  const shadowCapable = light instanceof THREE.DirectionalLight
+    || light instanceof THREE.PointLight
+    || light instanceof THREE.SpotLight;
+  const hasShadowSettings = definition.shadowBias !== undefined
+    || definition.shadowNormalBias !== undefined
+    || definition.shadowMapSize !== undefined;
+  if (hasShadowSettings && !shadowCapable) {
+    throw new Error('Shadow bias and map size settings require a directional, point, or spot light.');
+  }
+  if (shadowCapable) {
+    if (definition.shadowBias !== undefined) light.shadow.bias = definition.shadowBias;
+    if (definition.shadowNormalBias !== undefined) light.shadow.normalBias = definition.shadowNormalBias;
+    const shadowMapSize = definition.shadowMapSize ?? SHADOW_DEFAULTS.mapSize;
+    if (!Number.isInteger(shadowMapSize) || shadowMapSize < 1) {
+      throw new RangeError('shadowMapSize must be a positive integer.');
+    }
+    light.shadow.mapSize.set(shadowMapSize, shadowMapSize);
+  }
+  if (definition.shadowCamera) {
+    if (!(light instanceof THREE.DirectionalLight)) {
+      throw new Error('shadowCamera is only supported for directional lights.');
+    }
+    Object.assign(light.shadow.camera, definition.shadowCamera);
+    light.shadow.camera.updateProjectionMatrix();
+  }
   light.visible = definition.enabled ?? true;
   return light;
 }

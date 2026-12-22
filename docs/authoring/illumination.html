@@ -162,7 +162,7 @@ lights: {
 
 
     <h3><code>directional</code></h3>
-    <p>Provides parallel light rays. Use <code>position</code> and <code>target</code> to define the direction. The target is a world-space point and is useful for aiming the light at a building or scene center.</p>
+    <p>Provides parallel light rays. Use <code>position</code> and <code>target</code> to define the direction. The target is a world-space point and is useful for aiming the light at a building or scene center. The light can be placed relatively close to the target; its position sets ray direction, not distance-based falloff.</p>
     <pre><code>
 lights: {
   sun: {
@@ -170,10 +170,21 @@ lights: {
     enabled: true,
     color: 0xfff1d6,
     intensity: 2,
-    position: [500, 900, 700],
-    target: [0, 100, 0],
+    position: [50, 90, 70],
+    target: [0, 10, 0],
     rotation: [0, 0, 0],
-    castShadow: true
+    castShadow: true,
+    shadowCamera: {
+      left: -20,
+      right: 20,
+      top: 20,
+      bottom: -20,
+      near: 1,
+      far: 200
+    },
+    shadowBias: -0.001,
+    shadowNormalBias: 0.5,
+    shadowMapSize: 2048
   }
 }
     </code></pre>
@@ -186,7 +197,12 @@ lights: {
       <tr><td><code>target</code></td><td>World-space point toward which the light points.</td><td>Three.js target origin</td></tr>
       <tr><td><code>rotation</code></td><td>Euler rotation in X, Y, Z order, in degrees.</td><td><code>[0, 0, 0]</code></td></tr>
       <tr><td><code>castShadow</code></td><td>Enables directional shadow casting.</td><td><code>false</code></td></tr>
+      <tr><td><code>shadowCamera</code></td><td>Optional orthographic bounds for the directional light's shadow camera. Tune these to cover the scene; a larger frustum covers more area but reduces shadow detail. Keep <code>near</code> and <code>far</code> as close as practical to the scene depth range to preserve depth precision and reduce shadow artifacts. Only used when <code>castShadow</code> is true.</td><td>Three.js defaults</td></tr>
+      <tr><td><code>shadowBias</code></td><td>Depth offset used to reduce self-shadowing artifacts. Tune for the scene; too much bias can detach shadows from surfaces.</td><td><code>-0.0001</code> (directional/spot); <code>0</code> (point)</td></tr>
+      <tr><td><code>shadowNormalBias</code></td><td>Offset along the surface normal, useful for reducing shadow acne on detailed meshes. Its useful value depends on scene scale; too much can detach shadows.</td><td><code>0.02</code> (directional/spot); <code>0</code> (point)</td></tr>
+      <tr><td><code>shadowMapSize</code></td><td>Square shadow-map resolution in pixels. Higher resolution preserves detail but uses more GPU memory and rendering work.</td><td><code>1024</code></td></tr>
     </tbody></table>
+    <p>The <code>shadowBias</code>, <code>shadowNormalBias</code>, and <code>shadowMapSize</code> settings are also available on point and spot lights. <code>shadowCamera</code> applies only to directional lights.</p>
 
     <h2>Advanced light types</h2>
     <p class="note">WARNING: These light types provide more control over illumination and are suitable for specific effects in a scene, but they may require more careful setup and tuning of parameters that heavily depends on the scene scale, size and material properties.</p>

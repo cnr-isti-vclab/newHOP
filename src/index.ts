@@ -63,6 +63,7 @@ export type {
   PointCloudEntity,
   SceneDescription,
   SceneLightDefinition,
+  DirectionalShadowCameraConfig,
   SceneLightingDescription,
   SceneObjectDefinition,
   SplatEntity,

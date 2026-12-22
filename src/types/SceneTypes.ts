@@ -248,7 +248,6 @@ export interface NavigationConfig {
 export type HelperType = 'axes' | 'grid' | 'box' | 'sceneextent' | 'scenebox';
 
 export interface HelperDefinition {
-  enabled?: boolean;
   type: HelperType;
   size?: number;
   spacing?: number;
@@ -298,6 +297,19 @@ export interface SceneLightDefinition {
   penumbra?: number;
   groundColor?: number;
   castShadow?: boolean;
+  shadowCamera?: DirectionalShadowCameraConfig;
+  shadowBias?: number;
+  shadowNormalBias?: number;
+  shadowMapSize?: number;
+}
+
+export interface DirectionalShadowCameraConfig {
+  left?: number;
+  right?: number;
+  top?: number;
+  bottom?: number;
+  near?: number;
+  far?: number;
 }
 
 // Internal, id-resolved representation consumed by EntityManager once a block entry

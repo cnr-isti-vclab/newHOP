@@ -6,7 +6,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const scriptsDir = dirname(fileURLToPath(import.meta.url));
+const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const scriptsDir = join(projectRoot, 'scripts');
 
 function createFixture() {
   const root = mkdtempSync(join(tmpdir(), 'newhop-distribution-test-'));

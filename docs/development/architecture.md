@@ -42,6 +42,8 @@ The renderer enables antialiasing and shadow maps by default. Pass `shadows: fal
 
 ## Scene Description
 
+Directional, point, and spot light definitions can tune shadow bias, normal bias, and map size; shadow maps default to 1024x1024 pixels. Directional lights can also configure orthographic shadow-camera bounds.
+
 Scene authoring is divided into named blocks:
 
 - `world`: background, camera, and optional authored-content transform.
@@ -162,6 +164,14 @@ Three.js exports. The global build includes Three.js.
 
 The optional toolbar defaults to Home, zoom in, zoom out, and fullscreen; Fit
 remains available through an explicit button list.
+
+Scene helpers remain in the helper namespace when hidden and can be toggled
+through `Presenter.setHelperVisibility(id, visible)`. A helper with
+`visible: false` remains in the scene and can be shown later.
+
+Directional scene lights can configure their shadow-camera frustum with
+`shadowCamera`; the default Three.js frustum may be too small for large or
+distant scenes.
 
 Examples remain plain HTML/JavaScript and load the generated global bundle from `dist/newhop.global.js`. This keeps the examples aligned with the local build that is validated and later packaged for authors.
 
